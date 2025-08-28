@@ -1,32 +1,84 @@
 -- Q11
-SELECT name FROM Players WHERE age >= 30;
+
+SELECT *
+FROM players
+WHERE name LIKE '%ニョ%';
+
+
 
 -- Q12
-SELECT name FROM Players WHERE height < 170;
+
+SELECT *
+FROM countries
+WHERE NOT group_name = 'A';
+
 
 -- Q13
-SELECT name FROM Players WHERE birth_date = CURRENT_DATE;
+
+SELECT *,
+       weight / POW(height / 100, 2) AS BMI
+FROM players
+WHERE weight / POW(height / 100, 2) BETWEEN 20 AND 29.9999;
+
+
 
 -- Q14
-SELECT name FROM Players WHERE height >= 180 AND age < 25;
+
+
+SELECT *
+FROM Players
+WHERE height < 165 OR weight < 60;
+
+
+
 
 -- Q15
-SELECT name FROM Players WHERE team IN ('A', 'C');
+
+
+SELECT *
+FROM Players
+WHERE (position = 'FW' OR position = 'MF')
+  AND height < 170;
+
 
 -- Q16
-SELECT name FROM Players WHERE name LIKE '%a%';
+
+SELECT DISTINCT position
+FROM players;
 
 -- Q17
-SELECT * FROM Players ORDER BY age DESC LIMIT 3;
+
+SELECT name, club, (height + weight) AS "height + weight"
+FROM players;
+
 
 -- Q18
-SELECT COUNT(*) FROM Players;
+
+SELECT CONCAT(name, '選手のポジションは''', position, '''です') AS POSITION
+FROM players;
+
 
 -- Q19
-SELECT AVG(height) FROM Players;
+
+SELECT
+  name,
+  club,
+  height + weight AS 体力指数
+FROM players;
+
+
 
 -- Q20
-SELECT team, COUNT(*) FROM Players GROUP BY team;
+
+SELECT
+  name
+FROM countries
+ORDER BY ranking ASC;
+
 
 -- Q21
-SELECT team, AVG(height) FROM Players GROUP BY team;
+
+SELECT
+  *
+FROM players
+ORDER BY birth DESC;
